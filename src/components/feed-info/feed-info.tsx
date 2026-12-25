@@ -1,3 +1,11 @@
+import {
+  selectFeedError,
+  selectFeedOrders,
+  selectFeedTotal,
+  selectFeedTotalToday,
+  selectFeedLoading,
+} from '@/services/feed/feedSlice';
+import { useSelector } from '@/services/store';
 import { FeedInfoUI } from '@ui';
 
 import type { TOrder } from '@utils-types';
@@ -9,14 +17,12 @@ const getOrders = (orders: TOrder[], status: string): number[] =>
     .slice(0, 20);
 
 export const FeedInfo = (): React.JSX.Element => {
-  const feed = {
-    orders: [],
-    total: 0,
-    totalToday: 0,
-    isLoading: false,
-    error: null,
-  };
-  const orders: TOrder[] = [];
+  const orders = useSelector(selectFeedOrders);
+  const total = useSelector(selectFeedTotal);
+  const totalToday = useSelector(selectFeedTotalToday);
+  const isLoading = useSelector(selectFeedLoading);
+  const error = useSelector(selectFeedError);
+  const feed = { orders, total, totalToday, isLoading, error };
 
   const readyOrders = getOrders(orders, 'done');
 
