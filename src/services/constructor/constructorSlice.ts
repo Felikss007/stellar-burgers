@@ -1,5 +1,7 @@
 import { createSlice, type PayloadAction, nanoid } from '@reduxjs/toolkit';
 
+import { orderBurger } from '../order/orderSlice';
+
 import type { RootState } from '../store';
 import type { TConstructorIngredient, TIngredient } from '@/utils/types';
 
@@ -17,11 +19,21 @@ export const consturctorSlice = createSlice({
   name: 'constructor',
   initialState,
   reducers: {
-    setBun: (state, action: PayloadAction<TIngredient>) => {
-      state.bun = { ...action.payload, id: nanoid() };
+    setBun: {
+      reducer: (state, action: PayloadAction<TConstructorIngredient>) => {
+        state.bun = action.payload;
+      },
+      prepare: (ingredient: TIngredient) => ({
+        payload: { ...ingredient, id: nanoid() },
+      }),
     },
-    addIngredient: (state, action: PayloadAction<TIngredient>) => {
-      state.ingredients.push({ ...action.payload, id: nanoid() });
+    addIngredient: {
+      reducer: (state, action: PayloadAction<TConstructorIngredient>) => {
+        state.ingredients.push(action.payload);
+      },
+      prepare: (ingredient: TIngredient) => ({
+        payload: { ...ingredient, id: nanoid() },
+      }),
     },
     removeIngredient: (state, action: PayloadAction<string>) => {
       state.ingredients = state.ingredients.filter((item) => item.id !== action.payload);
@@ -36,6 +48,12 @@ export const consturctorSlice = createSlice({
       state.bun = null;
       state.ingredients = [];
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(orderBurger.fulfilled, (state) => {
+      state.bun = null;
+      state.ingredients = [];
+    });
   },
 });
 

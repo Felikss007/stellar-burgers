@@ -1,6 +1,8 @@
 import { getOrdersApi } from '@/utils/burger-api';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
+import { logoutUser } from '../user/userSlice';
+
 import type { RootState } from '../store';
 import type { TOrder } from '@/utils/types';
 
@@ -47,6 +49,14 @@ const profileOrdersSlice = createSlice({
       .addCase(fetchProfileOrders.rejected, (state, action) => {
         state.isLoading = false;
         state.err = action.payload ?? 'Ошибка загрузка истории';
+      })
+      .addCase(logoutUser.fulfilled, (state) => {
+        state.orders = [];
+        state.err = null;
+      })
+      .addCase(logoutUser.rejected, (state) => {
+        state.orders = [];
+        state.err = null;
       });
   },
 });

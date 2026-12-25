@@ -1,7 +1,4 @@
-import {
-  selectConstructorItems,
-  clearConstructor,
-} from '@/services/constructor/constructorSlice';
+import { selectConstructorItems } from '@/services/constructor/constructorSlice';
 import {
   orderBurger,
   clearOrder,
@@ -31,6 +28,7 @@ export const BurgerConstructor = (): React.JSX.Element | null => {
     // TODO: Оформить заказ
     if (!user) {
       void navigate('/login', { state: { from: location } });
+      return;
     }
 
     const ingredientIds = [
@@ -45,7 +43,6 @@ export const BurgerConstructor = (): React.JSX.Element | null => {
   const closeOrderModal = (): void => {
     // TODO: Закрыть модальное окно и сбросить заказ
     dispatch(clearOrder());
-    dispatch(clearConstructor());
   };
 
   const price = useMemo(

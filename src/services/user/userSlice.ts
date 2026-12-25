@@ -190,7 +190,7 @@ export const userSlice = createSlice({
       .addCase(checkUserAuth.rejected, (state) => {
         state.isLoading = false;
         state.user = null;
-        state.isAuthChecked = false;
+        state.isAuthChecked = true;
         state.error = null;
       })
 
