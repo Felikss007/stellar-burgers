@@ -14,10 +14,10 @@ export const ProtectedRoute = ({
   onlyUnAuth?: boolean;
 }): React.JSX.Element => {
   const user = useSelector(selectUser);
-  const isAuthchecked = useSelector(selectIsAuthChecked);
+  const isAuthChecked = useSelector(selectIsAuthChecked);
   const location = useLocation();
 
-  if (!isAuthchecked) {
+  if (!isAuthChecked) {
     return <Preloader />;
   }
 

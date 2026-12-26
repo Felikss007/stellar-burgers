@@ -21,7 +21,7 @@ import {
 } from '@pages';
 import { Preloader } from '@ui';
 import { useCallback, useEffect } from 'react';
-import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigate, useMatch } from 'react-router-dom';
 
 import { ProtectedRoute } from '../protectedRoute/ProtectedRoute';
 
@@ -95,6 +95,10 @@ const RouteComponent = (): React.JSX.Element => {
 
   const state = location.state as { background?: Location } | null;
   const backgroundLocation = state?.background;
+
+  const feedMatch = useMatch('/feed/:number');
+  const profileOrderMatch = useMatch('/profile/orders/:number');
+  const orderNumber = feedMatch?.params.number ?? profileOrderMatch?.params.number ?? '';
 
   const onClose = useCallback((): void => {
     void navigate(-1);
@@ -179,7 +183,7 @@ const RouteComponent = (): React.JSX.Element => {
           <Route
             path="/feed/:number"
             element={
-              <Modal title="" onClose={onClose}>
+              <Modal title={`#${orderNumber}`} onClose={onClose}>
                 {' '}
                 <OrderInfo />{' '}
               </Modal>
@@ -188,7 +192,7 @@ const RouteComponent = (): React.JSX.Element => {
           <Route
             path="/ingredients/:id"
             element={
-              <Modal title="Детали ингридиента" onClose={onClose}>
+              <Modal title="Детали ингредиента" onClose={onClose}>
                 {' '}
                 <IngredientDetails />{' '}
               </Modal>
@@ -198,7 +202,7 @@ const RouteComponent = (): React.JSX.Element => {
             path="/profile/orders/:number"
             element={
               <ProtectedRoute>
-                <Modal title="" onClose={onClose}>
+                <Modal title={`#${orderNumber}`} onClose={onClose}>
                   {' '}
                   <OrderInfo />{' '}
                 </Modal>

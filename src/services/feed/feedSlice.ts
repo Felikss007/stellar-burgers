@@ -2,14 +2,10 @@ import { getFeedsApi } from '@/utils/burger-api';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
 import type { RootState } from '../store';
-import type { TOrder } from '@/utils/types';
+import type { TOrder, TFeedState } from '@/utils/types';
 
-export type FeedState = {
-  orders: TOrder[];
-  total: number;
-  totalToday: number;
-  isLoading: boolean;
-  err: string | null;
+export type FeedState = Omit<TFeedState, 'error'> & {
+  error: string | null;
 };
 
 const initialState: FeedState = {
@@ -17,7 +13,7 @@ const initialState: FeedState = {
   total: 0,
   totalToday: 0,
   isLoading: false,
-  err: null,
+  error: null,
 };
 
 type TFeedPayload = Awaited<ReturnType<typeof getFeedsApi>>;
@@ -43,7 +39,7 @@ const feedSlice = createSlice({
     builder
       .addCase(fetchFeeds.pending, (state) => {
         state.isLoading = true;
-        state.err = null;
+        state.error = null;
       })
       .addCase(fetchFeeds.fulfilled, (state, action) => {
         state.isLoading = false;
@@ -53,7 +49,7 @@ const feedSlice = createSlice({
       })
       .addCase(fetchFeeds.rejected, (state, action) => {
         state.isLoading = false;
-        state.err = action.payload ?? 'Не удалось загрузить ленту';
+        state.error = action.payload ?? 'Не удалось загрузить ленту';
       });
   },
 });
@@ -63,4 +59,4 @@ export const selectFeedOrders = (state: RootState): TOrder[] => state.feed.order
 export const selectFeedTotal = (state: RootState): number => state.feed.total;
 export const selectFeedTotalToday = (state: RootState): number => state.feed.totalToday;
 export const selectFeedLoading = (state: RootState): boolean => state.feed.isLoading;
-export const selectFeedError = (state: RootState): string | null => state.feed.err;
+export const selectFeedError = (state: RootState): string | null => state.feed.error;

@@ -3,14 +3,13 @@ import { createSlice, type PayloadAction, nanoid } from '@reduxjs/toolkit';
 import { orderBurger } from '../order/orderSlice';
 
 import type { RootState } from '../store';
-import type { TConstructorIngredient, TIngredient } from '@/utils/types';
+import type {
+  TConstructorIngredient,
+  TIngredient,
+  TConstructorState,
+} from '@/utils/types';
 
-export type ConstructorState = {
-  bun: TConstructorIngredient | null;
-  ingredients: TConstructorIngredient[];
-};
-
-const initialState: ConstructorState = {
+const initialState: TConstructorState = {
   bun: null,
   ingredients: [],
 };
@@ -67,7 +66,7 @@ export const {
 
 export const constructorReducer = consturctorSlice.reducer;
 
-export const selectConstructorItems = (state: RootState): ConstructorState =>
+export const selectConstructorItems = (state: RootState): TConstructorState =>
   state.burgerConstructor;
 
 export const selectConstructorBun = (state: RootState): TConstructorIngredient | null =>
